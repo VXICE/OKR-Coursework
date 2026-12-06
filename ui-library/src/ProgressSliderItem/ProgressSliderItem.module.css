@@ -1,0 +1,74 @@
+.item {
+  background: var(--ui-bg-subtle, #1b1c20);
+  border: 1px solid var(--ui-border-subtle, #2c2e35);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.itemHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.itemTitle {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ui-text-primary, #f4f4f5);
+}
+
+.statsRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.statsText {
+  font-size: 13px;
+  color: var(--ui-text-muted, #a1a1aa);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.slider {
+  flex: 1;
+  accent-color: var(--ui-accent-bg, #f4f4f5);
+  cursor: pointer;
+}
+
+.slider:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.numberInput {
+  width: 76px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--ui-border-strong, #3f3f46);
+  background: var(--ui-bg-surface, #222328);
+  color: var(--ui-text-primary, #f4f4f5);
+  font-size: 13px;
+  font-family: inherit;
+}
+
+.numberInput:focus {
+  outline: none;
+  border-color: var(--ui-text-muted, #a1a1aa);
+}
+
+.numberInput:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}

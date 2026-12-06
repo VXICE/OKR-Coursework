@@ -1,0 +1,17 @@
+.card {
+  background: var(--ui-bg-surface, #222328);
+  border-radius: 14px;
+  padding: 20px;
+  border: 1px solid var(--ui-border, #32343c);
+}
+
+.card__title {
+  margin: 0 0 14px 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ui-text-primary, #f4f4f5);
+}
+
+.card__content {
+  color: var(--ui-text-secondary, #d4d4d8);
+}
