@@ -1,14 +1,14 @@
 import React from 'react'
 
-import {
-  Button,
-  KeyResultList,
-  OkrGoalCard,
-  calculateGoalProgress,
-} from '@my-app/ui-library'
+import { Button } from '@my-app/ui-library'
 import { Link, useNavigate } from 'react-router-dom'
 
-import type { Goal } from '@my-app/ui-library'
+import { KeyResultList } from '../components/KeyResultList'
+import { OkrGoalCard } from '../components/OkrGoalCard'
+import { useLanguage } from '../context/language'
+import { calculateGoalProgress } from '../domain/okr'
+
+import type { Goal } from '../domain/okr'
 
 export interface GoalsPageProps {
   goals: Goal[]
@@ -22,23 +22,24 @@ export const GoalsPage: React.FC<GoalsPageProps> = ({
   onToggleUrgent,
 }) => {
   const navigate = useNavigate()
+  const { t } = useLanguage()
   const activeGoals = goals.filter((goal) => calculateGoalProgress(goal) < 100)
 
   return (
     <section className="goalsColumn">
       <div className="pageHeaderRow">
-        <h2 className="sectionTitle">Активные цели ({activeGoals.length})</h2>
+        <h2 className="sectionTitle">{t.activeGoalsHeading(activeGoals.length)}</h2>
         <Button type="button" variant="primary" size="small" onClick={() => navigate('/create')}>
-          Новая цель
+          {t.newGoalButton}
         </Button>
       </div>
 
       {activeGoals.length === 0 ? (
         <div className="emptyGoals">
-          <p>У вас пока нет активных целей. Создайте первую цель, чтобы начать отслеживать прогресс.</p>
+          <p>{t.emptyActiveGoals}</p>
           <div className="emptyActions">
             <Button type="button" variant="primary" size="medium" onClick={() => navigate('/create')}>
-              Создать цель
+              {t.createGoalButton}
             </Button>
           </div>
         </div>
@@ -62,7 +63,7 @@ export const GoalsPage: React.FC<GoalsPageProps> = ({
                 />
                 <div className="goalCardFooter">
                   <Link to={`/goals/${goal.id}`} className="detailsLink">
-                    Открыть цель и добавить KR →
+                    {t.openGoalAndAddKr}
                   </Link>
                 </div>
               </div>

@@ -3,16 +3,19 @@ import React from 'react'
 import { Button, Card } from '@my-app/ui-library'
 import { useNavigate } from 'react-router-dom'
 
+import { useLanguage } from '../context/language'
+
 export const NotFoundPage: React.FC = () => {
   const navigate = useNavigate()
+  const { t } = useLanguage()
 
   return (
     <section className="narrowPage">
-      <Card title="404 — Страница не найдена">
+      <Card title={t.notFoundTitle}>
         <div className="notFoundBody">
-          <p className="mutedText">Запрошенная страница не существует.</p>
+          <p className="mutedText">{t.notFoundText}</p>
           <Button type="button" variant="primary" size="medium" onClick={() => navigate('/')}>
-            Вернуться к целям
+            {t.returnToGoalsButton}
           </Button>
         </div>
       </Card>

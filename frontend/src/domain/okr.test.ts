@@ -3,18 +3,16 @@ import {
   calculateKrContribution,
   calculateKrProgress,
   calculateOverallProgress,
-  getFilledSquaresCount,
-  getStatusLabel,
   isNonNegativeNumber,
   isPositiveNumber,
   isValidDate,
   isValidId,
   isValidTitle,
   resolveGoalStatus,
-} from './index'
+} from './okr'
 
-describe('okrUtils', () => {
-  test('isValidTitle validates titles like in lab3', () => {
+describe('domain/okr', () => {
+  test('isValidTitle validates goal and KR titles', () => {
     expect(isValidTitle('Разработать библиотеку')).toBe(true)
     expect(isValidTitle('')).toBe(false)
     expect(isValidTitle('   ')).toBe(false)
@@ -48,7 +46,7 @@ describe('okrUtils', () => {
     expect(isValidId(1.5)).toBe(false)
   })
 
-  test('progress calculations match lab3 formulas', () => {
+  test('progress calculations compute KR, goal and overall progress', () => {
     expect(calculateKrProgress({ id: 1, title: 'KR', target: 0, current: 5 })).toBe(0)
     expect(calculateKrProgress({ id: 1, title: 'KR', target: 10, current: 5 })).toBe(50)
     expect(calculateKrProgress({ id: 1, title: 'KR', target: 1000, current: 999 })).toBe(99)
@@ -113,20 +111,11 @@ describe('okrUtils', () => {
     ).toBe(100)
   })
 
-  test('resolveGoalStatus and helpers return expected values', () => {
+  test('resolveGoalStatus returns expected statuses', () => {
     expect(resolveGoalStatus(0)).toBe('not_started')
     expect(resolveGoalStatus(40)).toBe('in_progress')
     expect(resolveGoalStatus(40, 'urgent')).toBe('urgent')
     expect(resolveGoalStatus(40, 'in_progress')).toBe('in_progress')
     expect(resolveGoalStatus(100, 'urgent')).toBe('completed')
-
-    expect(getStatusLabel('not_started')).toBe('Не начато')
-    expect(getStatusLabel('in_progress')).toBe('В работе')
-    expect(getStatusLabel('urgent')).toBe('Срочное')
-    expect(getStatusLabel('completed')).toBe('Выполнено')
-
-    expect(getFilledSquaresCount(-10)).toBe(0)
-    expect(getFilledSquaresCount(39)).toBe(3)
-    expect(getFilledSquaresCount(150)).toBe(10)
   })
 })

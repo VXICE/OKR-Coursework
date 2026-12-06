@@ -1,18 +1,19 @@
 import React, { useState } from 'react'
 
+import { Button, Card } from '@my-app/ui-library'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+
+import { KeyResultList } from '../components/KeyResultList'
+import { OkrGoalCard } from '../components/OkrGoalCard'
+import { useLanguage } from '../context/language'
 import {
-  Button,
-  Card,
-  KeyResultList,
-  OkrGoalCard,
   calculateGoalProgress,
   isPositiveNumber,
   isValidId,
   isValidTitle,
-} from '@my-app/ui-library'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+} from '../domain/okr'
 
-import type { Goal } from '@my-app/ui-library'
+import type { Goal } from '../domain/okr'
 
 export interface GoalDetailsPageProps {
   goals: Goal[]
@@ -29,6 +30,7 @@ export const GoalDetailsPage: React.FC<GoalDetailsPageProps> = ({
 }) => {
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
+  const { t } = useLanguage()
   const [krTitle, setKrTitle] = useState('')
   const [krTarget, setKrTarget] = useState('')
   const [krError, setKrError] = useState('')
@@ -39,11 +41,11 @@ export const GoalDetailsPage: React.FC<GoalDetailsPageProps> = ({
   if (!goal) {
     return (
       <section className="narrowPage">
-        <Card title="Цель не найдена">
+        <Card title={t.goalNotFoundTitle}>
           <div className="notFoundBody">
-            <p className="mutedText">Цель с указанным номером отсутствует.</p>
+            <p className="mutedText">{t.goalNotFoundText}</p>
             <Button type="button" variant="primary" size="medium" onClick={() => navigate('/')}>
-              Вернуться к списку целей
+              {t.backToGoalsButton}
             </Button>
           </div>
         </Card>
@@ -57,13 +59,13 @@ export const GoalDetailsPage: React.FC<GoalDetailsPageProps> = ({
     e.preventDefault()
 
     if (!isValidTitle(krTitle)) {
-      setKrError('Описание не должно быть пустым, длиннее 100 символов или начинаться со слэша (/).')
+      setKrError(t.krTitleError)
 
       return
     }
 
     if (!isPositiveNumber(krTarget)) {
-      setKrError('Целевое значение должно быть числом больше 0.')
+      setKrError(t.krTargetError)
 
       return
     }
@@ -78,7 +80,7 @@ export const GoalDetailsPage: React.FC<GoalDetailsPageProps> = ({
     <section className="detailsPage">
       <div className="pageHeaderRow">
         <Link to="/" className="backLink">
-          ← Назад к активным целям
+          {t.backToActiveGoalsLink}
         </Link>
       </div>
 
@@ -96,17 +98,17 @@ export const GoalDetailsPage: React.FC<GoalDetailsPageProps> = ({
           />
         </OkrGoalCard>
 
-        <Card title="Привязать ключевой результат">
+        <Card title={t.addKrCardTitle}>
           <form onSubmit={handleAddKeyResult} className="form">
             <div className="fieldGroup">
               <label htmlFor="kr-title" className="label">
-                Краткое описание ключевого результата
+                {t.krTitleLabel}
               </label>
               <input
                 id="kr-title"
                 type="text"
                 className="input"
-                placeholder="Например: Изучить Past Simple"
+                placeholder={t.krTitlePlaceholder}
                 value={krTitle}
                 onChange={(e) => setKrTitle(e.target.value)}
               />
@@ -114,7 +116,7 @@ export const GoalDetailsPage: React.FC<GoalDetailsPageProps> = ({
 
             <div className="fieldGroup">
               <label htmlFor="kr-target" className="label">
-                Целевое значение (больше 0)
+                {t.krTargetLabel}
               </label>
               <input
                 id="kr-target"
@@ -129,7 +131,7 @@ export const GoalDetailsPage: React.FC<GoalDetailsPageProps> = ({
             {krError && <div className="errorText">{krError}</div>}
 
             <Button type="submit" variant="primary" size="medium">
-              Добавить ключевой результат
+              {t.addKrButton}
             </Button>
           </form>
         </Card>

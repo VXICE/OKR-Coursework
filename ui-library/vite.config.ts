@@ -9,7 +9,7 @@ export default defineConfig({
     react(),
     dts({
       include: ['src'],
-      outDir: 'dist',
+      outDirs: 'dist',
       insertTypesEntry: true,
     }),
   ],

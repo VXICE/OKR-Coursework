@@ -1,0 +1,41 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid var(--ui-border-strong, #3f3f46);
+  background: var(--ui-bg-control, #27272a);
+  color: var(--ui-text-secondary, #d4d4d8);
+}
+
+.badge--default {
+  background: var(--ui-bg-control, #27272a);
+  color: var(--ui-text-secondary, #d4d4d8);
+  border-color: var(--ui-border-strong, #3f3f46);
+}
+
+.badge--muted {
+  background: var(--ui-bg-control, #27272a);
+  color: var(--ui-text-muted, #a1a1aa);
+  border-color: var(--ui-border-strong, #3f3f46);
+}
+
+.badge--active {
+  background: var(--ui-bg-subtle, #2e3038);
+  color: var(--ui-text-primary, #f4f4f5);
+  border-color: var(--ui-border-strong, #52525b);
+}
+
+.badge--highlight {
+  background: var(--ui-badge-highlight-bg, #3b2828);
+  color: var(--ui-badge-highlight-text, #fca5a5);
+  border-color: var(--ui-badge-highlight-border, #7f1d1d);
+}
+
+.badge--solid {
+  background: var(--ui-accent-bg, #f4f4f5);
+  color: var(--ui-accent-text, #18181b);
+  border-color: var(--ui-accent-bg, #f4f4f5);
+}
