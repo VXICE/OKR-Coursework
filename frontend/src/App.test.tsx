@@ -14,6 +14,8 @@ const renderWithRouter = (initialPath = '/') => {
 describe('App Routing and OKR Flows', () => {
   beforeEach(() => {
     localStorage.clear()
+    document.documentElement.removeAttribute('data-theme')
+    document.documentElement.lang = 'ru'
   })
 
   test('renders empty active goals page on "/" and navigates to "/create"', () => {
@@ -100,7 +102,7 @@ describe('App Routing and OKR Flows', () => {
   test('renders 404 page on unknown route and navigates home', () => {
     renderWithRouter('/non-existent-route')
 
-    expect(screen.getByText('404 — Страница не найдена')).toBeInTheDocument()
+    expect(screen.getByText('404 - Страница не найдена')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Вернуться к целям' }))
     expect(screen.getByRole('heading', { name: 'Активные цели (0)' })).toBeInTheDocument()
   })
@@ -129,5 +131,37 @@ describe('App Routing and OKR Flows', () => {
     expect(screen.getByRole('heading', { name: '2. Активная цель' })).toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: '1. Завершенная цель' })).not.toBeInTheDocument()
     expect(screen.getByText('выполнено 999 из 1000 (99%)')).toBeInTheDocument()
+  })
+
+  test('toggles theme between dark and light and switches language between RU and EN', () => {
+    renderWithRouter('/')
+
+    expect(document.documentElement.getAttribute('data-theme')).toBe('dark')
+    fireEvent.click(screen.getByRole('button', { name: 'Светлая тема' }))
+    expect(document.documentElement.getAttribute('data-theme')).toBe('light')
+    expect(localStorage.getItem('okr_theme')).toBe('light')
+    expect(screen.getByRole('button', { name: 'Тёмная тема' })).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: 'EN' }))
+    expect(document.documentElement.lang).toBe('en')
+    expect(localStorage.getItem('okr_language')).toBe('en')
+    expect(screen.getByText('OKR Goal Tracker')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Dark theme' })).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: 'RU' }))
+    expect(screen.getByText('Отслеживание целей OKR')).toBeInTheDocument()
+  })
+
+  test('renders components showcase page on "/components" with interactive controls', () => {
+    renderWithRouter('/components')
+
+    expect(screen.getByRole('heading', { name: 'Витрина компонентов' })).toBeInTheDocument()
+    expect(screen.getByText('Нажатий: 0')).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Основная (Маленькая)' }))
+    expect(screen.getByText('Нажатий: 1')).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Сделать срочным' }))
+    expect(screen.getByText('Срочное')).toBeInTheDocument()
   })
 })

@@ -1,11 +1,69 @@
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-page: #18191c;
+  --ui-bg-surface: #222328;
+  --ui-bg-subtle: #1b1c20;
+  --ui-bg-control: #27272a;
+  --ui-bg-control-hover: #3f3f46;
+  --ui-border: #32343c;
+  --ui-border-subtle: #2c2e35;
+  --ui-border-strong: #3f3f46;
+  --ui-border-hover: #71717a;
+  --ui-text-primary: #f4f4f5;
+  --ui-text-heading: #ffffff;
+  --ui-text-secondary: #d4d4d8;
+  --ui-text-muted: #a1a1aa;
+  --ui-accent-bg: #f4f4f5;
+  --ui-accent-bg-hover: #d4d4d8;
+  --ui-accent-text: #18181b;
+  --ui-square-empty: #27272a;
+  --ui-square-empty-border: #383840;
+  --ui-square-filled: #f4f4f5;
+  --ui-badge-highlight-bg: #3b2828;
+  --ui-badge-highlight-text: #fca5a5;
+  --ui-badge-highlight-border: #7f1d1d;
+  --ui-error-bg: #3b2828;
+  --ui-error-text: #fca5a5;
+  --ui-error-border: #7f1d1d;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --bg-page: #f5f5f5;
+  --ui-bg-surface: #ffffff;
+  --ui-bg-subtle: #f4f4f5;
+  --ui-bg-control: #e4e4e7;
+  --ui-bg-control-hover: #d4d4d8;
+  --ui-border: #d4d4d8;
+  --ui-border-subtle: #e4e4e7;
+  --ui-border-strong: #a1a1aa;
+  --ui-border-hover: #52525b;
+  --ui-text-primary: #18181b;
+  --ui-text-heading: #09090b;
+  --ui-text-secondary: #3f3f46;
+  --ui-text-muted: #71717a;
+  --ui-accent-bg: #18181b;
+  --ui-accent-bg-hover: #27272a;
+  --ui-accent-text: #fafafa;
+  --ui-square-empty: #e4e4e7;
+  --ui-square-empty-border: #d4d4d8;
+  --ui-square-filled: #18181b;
+  --ui-badge-highlight-bg: #fee2e2;
+  --ui-badge-highlight-text: #b91c1c;
+  --ui-badge-highlight-border: #fca5a5;
+  --ui-error-bg: #f4f4f5;
+  --ui-error-text: #18181b;
+  --ui-error-border: #27272a;
+}
+
 #root {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.5;
   font-weight: 400;
   width: 100%;
-  color-scheme: dark;
-  color: #f4f4f5;
-  background-color: #18191c;
+  color: var(--ui-text-primary);
+  background-color: var(--bg-page);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -16,6 +74,7 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background-color: #18191c;
-  color: #f4f4f5;
+  background-color: var(--bg-page);
+  color: var(--ui-text-primary);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }

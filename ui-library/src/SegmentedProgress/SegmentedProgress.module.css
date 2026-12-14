@@ -1,0 +1,60 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wrapperCompact {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+
+.label {
+  color: var(--ui-text-muted, #a1a1aa);
+}
+
+.value {
+  font-weight: 600;
+  color: var(--ui-text-primary, #f4f4f5);
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.barCompact {
+  display: flex;
+  gap: 4px;
+}
+
+.segment {
+  height: 12px;
+  border-radius: 4px;
+  background: var(--ui-square-empty, #27272a);
+  border: 1px solid var(--ui-square-empty-border, #383840);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.segmentCompact {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--ui-square-empty, #27272a);
+  border: 1px solid var(--ui-square-empty-border, #383840);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.segmentFilled {
+  background: var(--ui-square-filled, #f4f4f5);
+  border-color: var(--ui-square-filled, #f4f4f5);
+}

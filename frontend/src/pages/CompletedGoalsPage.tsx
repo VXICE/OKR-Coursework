@@ -1,13 +1,13 @@
 import React from 'react'
 
-import {
-  KeyResultList,
-  OkrGoalCard,
-  calculateGoalProgress,
-} from '@my-app/ui-library'
 import { Link } from 'react-router-dom'
 
-import type { Goal } from '@my-app/ui-library'
+import { KeyResultList } from '../components/KeyResultList'
+import { OkrGoalCard } from '../components/OkrGoalCard'
+import { useLanguage } from '../context/language'
+import { calculateGoalProgress } from '../domain/okr'
+
+import type { Goal } from '../domain/okr'
 
 export interface CompletedGoalsPageProps {
   goals: Goal[]
@@ -20,15 +20,16 @@ export const CompletedGoalsPage: React.FC<CompletedGoalsPageProps> = ({
   onProgressChange,
   onToggleUrgent,
 }) => {
+  const { t } = useLanguage()
   const completedGoals = goals.filter((goal) => calculateGoalProgress(goal) >= 100)
 
   return (
     <section className="goalsColumn">
-      <h2 className="sectionTitle">Выполненные цели ({completedGoals.length})</h2>
+      <h2 className="sectionTitle">{t.completedGoalsHeading(completedGoals.length)}</h2>
 
       {completedGoals.length === 0 ? (
         <div className="emptyGoals">
-          <p>Выполненных целей пока нет. Когда прогресс цели достигнет 100%, она появится здесь.</p>
+          <p>{t.emptyCompletedGoals}</p>
         </div>
       ) : (
         completedGoals.map((goal) => {
@@ -50,7 +51,7 @@ export const CompletedGoalsPage: React.FC<CompletedGoalsPageProps> = ({
                 />
                 <div className="goalCardFooter">
                   <Link to={`/goals/${goal.id}`} className="detailsLink">
-                    Открыть цель →
+                    {t.openGoal}
                   </Link>
                 </div>
               </div>

@@ -172,20 +172,3 @@ export const resolveGoalStatus = (progress: number, status?: OkrStatus): OkrStat
 
   return 'in_progress'
 }
-
-export const getStatusLabel = (status: OkrStatus): string => {
-  const labels: Record<OkrStatus, string> = {
-    not_started: 'Не начато',
-    in_progress: 'В работе',
-    urgent: 'Срочное',
-    completed: 'Выполнено',
-  }
-
-  return labels[status]
-}
-
-export const getFilledSquaresCount = (progress: number): number => {
-  const clamped = Math.min(100, Math.max(0, progress))
-
-  return Math.floor(clamped / 10)
-}

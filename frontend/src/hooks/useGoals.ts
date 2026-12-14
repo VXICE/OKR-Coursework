@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-import type { Goal } from '@my-app/ui-library'
+import type { Goal } from '../domain/okr'
 
 const STORAGE_KEY = 'okr_goals_storage'
 
